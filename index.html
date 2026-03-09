@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Famous Dishes of the Philippines</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600&display=swap');
+        
+        :root {
+            --blue: #0038A8;
+            --red: #CE1126;
+            --yellow: #FCD116;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #0038A8 0%, #CE1126 50%, #FCD116 100%);
+        }
+        
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: #FCD116;
+            transform: translateY(-2px);
+        }
+        
+        .food-card {
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .food-card:hover {
+            transform: scale(1.08) rotate(2deg);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+        }
+        
+        .modal {
+            animation: modalPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        @keyframes modalPop {
+            0% {
+                opacity: 0;
+                transform: scale(0.7) translateY(50px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        
+        .philippine-flag-stripes {
+            background: repeating-linear-gradient(
+                45deg,
+                #0038A8,
+                #0038A8 10px,
+                #CE1126 10px,
+                #CE1126 20px
+            );
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- NAVBAR -->
+    <nav class="bg-[#0038A8] text-white sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-2xl shadow-inner">
+                    🇵🇭
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold tracking-tighter">Famous Dishes</h1>
+                    <p class="text-xs text-yellow-300 -mt-1">of the Philippines</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-8 text-sm font-medium">
+                <a href="#home" onclick="smoothScrollTo('home')" class="nav-link flex items-center gap-1">
+                    <i class="fas fa-home"></i> HOME
+                </a>
+                <a href="#dishes" onclick="smoothScrollTo('dishes')" class="nav-link flex items-center gap-1">
+                    <i class="fas fa-utensils"></i> DISHES
+                </a>
+                <a href="#about" onclick="smoothScrollTo('about')" class="nav-link flex items-center gap-1">
+                    <i class="fas fa-info-circle"></i> ABOUT
+                </a>
+            </div>
+            
+            <div class="flex items-center gap-2">
+                <div class="bg-white text-[#0038A8] px-4 py-2 rounded-full text-xs font-bold flex items-center gap-2">
+                    <i class="fas fa-graduation-cap"></i>
+                    FOR FILIPINO STUDENTS
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO / HOMEPAGE -->
+    <section id="home" class="hero-bg text-white min-h-screen flex items-center relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <!-- Left Content -->
+            <div class="pt-20 md:pt-0">
+                <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-6 py-3 rounded-3xl mb-6">
+                    <span class="text-3xl">🇵🇭</span>
+                    <span class="font-semibold tracking-widest text-yellow-300">LASAPIN ANG PINAS!</span>
+                </div>
+                
+                <h1 class="text-6xl md:text-7xl font-bold leading-none mb-6 tracking-tighter">
+                    FAMOUS DISHES<br>OF THE<br><span class="text-yellow-300">PHILIPPINES</span>
+                </h1>
+                
+                <p class="text-xl max-w-lg mb-10 text-white/90">
+                    Discover the rich flavors, colorful history, and cultural stories behind 
+                    the most beloved dishes from every region of our beautiful archipelago.
+                </p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <a href="#dishes" onclick="smoothScrollTo('dishes')" 
+                       class="bg-white text-[#0038A8] hover:bg-yellow-300 hover:text-[#0038A8] transition-all px-10 py-4 rounded-2xl font-semibold text-lg flex items-center gap-3 shadow-2xl">
+                        <i class="fas fa-play"></i>
+                        EXPLORE DISHES
+                    </a>
+                    
+                    <a href="#about" onclick="smoothScrollTo('about')" 
+                       class="border-2 border-white hover:bg-white hover:text-[#0038A8] transition-all px-8 py-4 rounded-2xl font-medium text-lg">
+                        LEARN MORE
+                    </a>
+                </div>
+                
+                <div class="mt-16 flex items-center gap-8 text-sm">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-px bg-white/50"></div>
+                        <div>8 REGIONAL FAVORITES</div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-px bg-white/50"></div>
+                        <div>100% FILIPINO PRIDE</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Visual -->
+            <div class="relative hidden md:block">
+                <div class="absolute -right-12 -top-12 w-96 h-96 bg-yellow-300/30 rounded-[6rem] rotate-12 blur-3xl"></div>
+                <div class="relative bg-white rounded-3xl shadow-2xl overflow-hidden">
+                    <img src="https://picsum.photos/id/1015/800/900" 
+                         alt="Filipino Feast" 
+                         class="w-full h-full object-cover">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-8">
+                        <div class="text-yellow-300 text-sm font-medium flex items-center gap-2">
+                            <i class="fas fa-map-marker-alt"></i>
+                            FROM LUZON TO MINDANAO
+                        </div>
+                        <p class="text-3xl font-bold text-white">One Nation.<br>Many Flavors.</p>
+                    </div>
+                </div>
+                
+                <!-- Floating badges -->
+                <div class="absolute -left-6 top-1/3 bg-white text-[#0038A8] px-6 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-semibold">
+                    <span class="text-4xl">🍲</span>
+                    <div>
+                        <div class="text-red-500">SINIGANG</div>
+                        <div class="text-xs text-gray-500">Luzon Classic</div>
+                    </div>
+                </div>
+                
+                <div class="absolute -right-8 bottom-1/4 bg-white text-[#0038A8] px-6 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-semibold rotate-[-8deg]">
+                    <span class="text-4xl">🥟</span>
+                    <div>
+                        <div class="text-red-500">LUMPIA</div>
+                        <div class="text-xs text-gray-500">Party Favorite</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 flex flex-col items-center text-white/70 text-xs tracking-widest">
+            <div>SCROLL TO EXPLORE</div>
+            <i class="fas fa-chevron-down animate-bounce mt-2"></i>
+        </div>
+    </section>
+
+    <!-- DISHES SECTION -->
+    <section id="dishes" class="max-w-7xl mx-auto px-6 py-20">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-6">
+            <div>
+                <span class="px-5 py-2 bg-[#CE1126] text-white text-sm font-bold rounded-full">OUR CUISINE</span>
+                <h2 class="text-5xl font-bold mt-3 tracking-tighter">Signature Filipino Dishes</h2>
+                <p class="text-gray-600 max-w-md mt-2">Click any dish to learn its story, ingredients, and why it matters to us Filipinos.</p>
+            </div>
+            
+            <!-- Search -->
+            <div class="relative w-full md:w-96">
+                <input id="searchInput" 
+                       type="text" 
+                       placeholder="Search dish name... (try Adobo or Halo-Halo)" 
+                       onkeyup="filterDishes()"
+                       class="w-full bg-white border-2 border-gray-200 focus:border-[#FCD116] rounded-3xl px-8 py-5 text-lg outline-none shadow-sm">
+                <i class="fas fa-search absolute right-8 top-1/2 -translate-y-1/2 text-gray-400"></i>
+            </div>
+        </div>
+
+        <!-- Dishes Grid -->
+        <div id="dishesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            <!-- Populated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="philippine-flag-stripes py-20 text-white">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="max-w-md mx-auto mb-8">
+                <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-8 py-4 rounded-3xl">
+                    <i class="fas fa-heart text-2xl"></i>
+                    <span class="font-semibold text-xl">Made with Filipino Pride</span>
+                </div>
+            </div>
+            
+            <h2 class="text-5xl font-bold mb-8">Why This Website Exists</h2>
+            
+            <div class="bg-white/10 backdrop-blur-md rounded-3xl p-10 md:p-16">
+                <p class="text-2xl leading-relaxed">
+                    This website was created to help students learn about Filipino food culture and traditions.
+                </p>
+                <p class="mt-8 text-lg opacity-90">
+                    From the tangy comfort of Sinigang to the festive joy of Lechon, every dish tells a story of our islands, 
+                    our families, and our history. Explore, taste with your eyes, and fall in love with the flavors of the Philippines!
+                </p>
+            </div>
+            
+            <div class="mt-12 flex justify-center gap-8 text-sm">
+                <div class="text-center">
+                    <div class="text-5xl mb-1">8</div>
+                    <div class="text-yellow-300">Iconic Dishes</div>
+                </div>
+                <div class="h-12 w-px bg-white/30"></div>
+                <div class="text-center">
+                    <div class="text-5xl mb-1">🇵🇭</div>
+                    <div class="text-yellow-300">17 Regions</div>
+                </div>
+                <div class="h-12 w-px bg-white/30"></div>
+                <div class="text-center">
+                    <div class="text-5xl mb-1">∞</div>
+                    <div class="text-yellow-300">Memories</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER / CREDITS -->
+    <footer class="bg-[#0038A8] text-white py-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-12">
+                <!-- Left -->
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 bg-white rounded-2xl flex items-center justify-center text-3xl">🇵🇭</div>
+                        <div class="text-2xl font-bold">Famous Dishes</div>
+                    </div>
+                    <p class="text-white/70 text-sm leading-relaxed max-w-xs">
+                        An educational project celebrating the best of Filipino cuisine for students across the Philippines.
+                    </p>
+                </div>
+                
+                <!-- Center -->
+                <div>
+                    <div class="uppercase text-xs tracking-widest mb-4 text-yellow-300">Quick Links</div>
+                    <div class="space-y-3">
+                        <a href="#home" onclick="smoothScrollTo('home')" class="block hover:text-yellow-300 transition-colors">Home</a>
+                        <a href="#dishes" onclick="smoothScrollTo('dishes')" class="block hover:text-yellow-300 transition-colors">All Dishes</a>
+                        <a href="#about" onclick="smoothScrollTo('about')" class="block hover:text-yellow-300 transition-colors">About the Project</a>
+                    </div>
+                </div>
+                
+                <!-- Credits -->
+                <div>
+                    <div class="uppercase text-xs tracking-widest mb-4 text-yellow-300">Credits</div>
+                    <div class="bg-white/10 rounded-3xl p-8">
+                        <div class="text-sm">
+                            <div class="font-semibold mb-1">Website Creator / Lead Developer:</div>
+                            <div class="text-2xl font-bold text-yellow-300">Cheska Silao</div>
+                            
+                            <div class="h-px bg-white/20 my-6"></div>
+                            
+                            <div class="font-semibold mb-3">Co-Developers:</div>
+                            <div class="grid grid-cols-2 gap-y-3 text-sm">
+                                <div>Mayeth Lastimoso</div>
+                                <div>Ma. Allysa Rose Melancio</div>
+                                <div>Genesis Lovino</div>
+                                <div>Romneck Cabayao</div>
+                                <div>Samson Fernandez</div>
+                                <div>Neil John Penol</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bottom bar -->
+            <div class="mt-20 pt-8 border-t border-white/20 text-center text-xs opacity-70 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div>© 2026 Famous Dishes of the Philippines • Educational Project</div>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="hover:text-yellow-300 transition-colors">Privacy</a>
+                    <a href="#" class="hover:text-yellow-300 transition-colors">Terms</a>
+                    <a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="flex items-center gap-2 hover:text-yellow-300">
+                        BACK TO TOP <i class="fas fa-arrow-up"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- DISH MODAL -->
+    <div id="dishModal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[100] p-6">
+        <div class="modal bg-white max-w-2xl w-full rounded-3xl overflow-hidden shadow-2xl">
+            <!-- Modal Header Image -->
+            <div id="modalImage" class="h-80 bg-cover bg-center relative">
+                <button onclick="closeModal()" 
+                        class="absolute top-6 right-6 bg-white rounded-2xl w-11 h-11 flex items-center justify-center shadow-lg text-2xl hover:bg-red-100 transition-colors">
+                    ✕
+                </button>
+            </div>
+            
+            <div class="p-8 md:p-10">
+                <div id="modalOrigin" class="inline-flex items-center gap-2 text-xs font-bold bg-yellow-100 text-[#0038A8] px-5 py-2 rounded-3xl mb-4"></div>
+                
+                <h3 id="modalName" class="text-4xl font-bold text-[#0038A8] mb-2"></h3>
+                
+                <div class="flex gap-3 mb-8">
+                    <div onclick="closeModal()" 
+                         class="cursor-pointer text-xs flex items-center gap-2 text-gray-500 hover:text-[#CE1126]">
+                        <i class="fas fa-arrow-left"></i> CLOSE
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-10">
+                    <!-- Description -->
+                    <div>
+                        <div class="uppercase text-xs tracking-widest text-gray-400 mb-3">Story &amp; Description</div>
+                        <p id="modalDescription" class="text-gray-600 leading-relaxed"></p>
+                        
+                        <div class="mt-8">
+                            <div class="uppercase text-xs tracking-widest text-gray-400 mb-3">Cultural Significance</div>
+                            <p id="modalSignificance" class="text-gray-700 italic"></p>
+                        </div>
+                    </div>
+                    
+                    <!-- Ingredients -->
+                    <div>
+                        <div class="uppercase text-xs tracking-widest text-gray-400 mb-4">Main Ingredients</div>
+                        <ul id="modalIngredients" class="space-y-3">
+                            <!-- Populated by JS -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Modal Footer -->
+            <div class="bg-gray-100 px-10 py-6 flex items-center justify-between text-xs">
+                <div class="flex items-center gap-2 text-[#CE1126]">
+                    <i class="fas fa-heart"></i>
+                    <span class="font-medium">Proudly Filipino</span>
+                </div>
+                <div onclick="closeModal()" 
+                     class="cursor-pointer font-medium flex items-center gap-3 hover:text-[#0038A8]">
+                    CLOSE WINDOW 
+                    <span class="text-2xl leading-none">×</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tailwind script already loaded via CDN
+        
+        // Dish Data
+        const dishes = [
+            {
+                id: 1,
+                name: "Adobo",
+                origin: "Nationwide (Luzon origin)",
+                image: "https://picsum.photos/id/1015/800/600",
+                ingredients: ["Chicken or Pork", "Soy Sauce", "Vinegar", "Garlic", "Bay Leaves", "Black Peppercorns"],
+                description: "The unofficial national dish of the Philippines! Tender meat slowly braised in a savory, tangy, and slightly sweet sauce.",
+                significance: "Eaten every day and during special occasions. Every Filipino family has their own version!"
+            },
+            {
+                id: 2,
+                name: "Sinigang",
+                origin: "Luzon",
+                image: "https://picsum.photos/id/292/800/600",
+                ingredients: ["Pork or Shrimp", "Tamarind Broth", "Radish", "Eggplant", "Okra", "Kangkong"],
+                description: "A sour soup loved by Filipinos for its refreshing and comforting taste, especially on rainy days.",
+                significance: "The ultimate comfort food. Often called the 'king of soups' in Filipino households."
+            },
+            {
+                id: 3,
+                name: "Lechon",
+                origin: "Cebu",
+                image: "https://picsum.photos/id/870/800/600",
+                ingredients: ["Whole Pig", "Salt", "Garlic", "Lemon Grass", "Black Pepper"],
+                description: "Crispy-skinned roasted pig cooked over charcoal for hours until perfectly golden and juicy.",
+                significance: "The centerpiece of every fiesta, wedding, and celebration across the Philippines."
+            },
+            {
+                id: 4,
+                name: "Kare-Kare",
+                origin: "Pampanga",
+                image: "https://picsum.photos/id/201/800/600",
+                ingredients: ["Oxtail", "Peanut Sauce", "Eggplant", "String Beans", "Pechay", "Bagoong"],
+                description: "A rich, thick peanut stew with tender oxtail and colorful vegetables.",
+                significance: "A special occasion dish served during birthdays, reunions, and town fiestas."
+            },
+            {
+                id: 5,
+                name: "Pancit",
+                origin: "Nationwide (Chinese influence)",
+                image: "https://picsum.photos/id/160/800/600",
+                ingredients: ["Rice Noodles", "Chicken or Pork", "Carrots", "Cabbage", "Snap Peas", "Soy Sauce"],
+                description: "Stir-fried noodles symbolizing long life and good fortune.",
+                significance: "Always served on birthdays and family gatherings."
+            },
+            {
+                id: 6,
+                name: "Lumpia",
+                origin: "Nationwide",
+                image: "https://picsum.photos/id/312/800/600",
+                ingredients: ["Spring Roll Wrapper", "Ground Pork", "Carrots", "Onions", "Garlic"],
+                description: "Crispy fried spring rolls filled with savory meat and vegetables.",
+                significance: "The most popular party appetizer and merienda snack."
+            },
+            {
+                id: 7,
+                name: "Chicken Inasal",
+                origin: "Bacolod, Negros Occidental",
+                image: "https://picsum.photos/id/431/800/600",
+                ingredients: ["Chicken", "Annatto Oil", "Calamansi", "Garlic", "Soy Sauce"],
+                description: "Grilled chicken marinated in a special tangy and garlicky sauce, served with sinamak vinegar.",
+                significance: "The pride of Negros Occidental — a must-try when visiting Bacolod!"
+            },
+            {
+                id: 8,
+                name: "Halo-Halo",
+                origin: "Nationwide",
+                image: "https://picsum.photos/id/669/800/600",
+                ingredients: ["Shaved Ice", "Ube", "Jackfruit", "Kaong", "Leche Flan", "Ice Cream"],
+                description: "A colorful mountain of shaved ice topped with sweet fruits, beans, and jellies.",
+                significance: "The ultimate summer treat and favorite dessert of every Filipino kid!"
+            }
+        ]
+        
+        // Render Dishes
+        function renderDishes(filteredDishes) {
+            const grid = document.getElementById('dishesGrid')
+            grid.innerHTML = ''
+            
+            filteredDishes.forEach(dish => {
+                const cardHTML = `
+                    <div onclick="showDish(${dish.id})" 
+                         class="food-card bg-white rounded-3xl overflow-hidden shadow-md cursor-pointer">
+                        <div class="h-56 bg-cover bg-center" 
+                             style="background-image: url('${dish.image}')"></div>
+                        <div class="p-6">
+                            <div class="text-[#CE1126] text-xs font-bold">${dish.origin}</div>
+                            <h3 class="text-2xl font-semibold mt-1 mb-3">${dish.name}</h3>
+                            <div class="flex justify-between items-center">
+                                <div class="text-xs bg-yellow-100 text-[#0038A8] px-4 py-2 rounded-3xl font-medium">
+                                    Click to learn
+                                </div>
+                                <i class="fas fa-arrow-right text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                `
+                grid.innerHTML += cardHTML
+            })
+        }
+        
+        // Show Modal
+        function showDish(id) {
+            const dish = dishes.find(d => d.id === id)
+            if (!dish) return
+            
+            // Set image
+            document.getElementById('modalImage').style.backgroundImage = `url('${dish.image}')`
+            
+            // Set content
+            document.getElementById('modalName').textContent = dish.name
+            document.getElementById('modalOrigin').innerHTML = `
+                <i class="fas fa-map-marker-alt"></i> ${dish.origin}
+            `
+            document.getElementById('modalDescription').textContent = dish.description
+            document.getElementById('modalSignificance').textContent = dish.significance
+            
+            // Ingredients list
+            const ingList = document.getElementById('modalIngredients')
+            ingList.innerHTML = ''
+            dish.ingredients.forEach(ing => {
+                const li = document.createElement('li')
+                li.className = "flex items-start gap-3 text-sm"
+                li.innerHTML = `
+                    <span class="text-[#FCD116] mt-1">•</span>
+                    <span>${ing}</span>
+                `
+                ingList.appendChild(li)
+            })
+            
+            // Show modal
+            document.getElementById('dishModal').classList.remove('hidden')
+            document.getElementById('dishModal').classList.add('flex')
+            
+            // Disable scroll on body
+            document.body.style.overflow = 'hidden'
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('dishModal')
+            modal.classList.add('hidden')
+            modal.classList.remove('flex')
+            document.body.style.overflow = 'visible'
+        }
+        
+        // Filter dishes
+        function filterDishes() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim()
+            
+            if (!searchTerm) {
+                renderDishes(dishes)
+                return
+            }
+            
+            const filtered = dishes.filter(dish => 
+                dish.name.toLowerCase().includes(searchTerm)
+            )
+            
+            renderDishes(filtered)
+        }
+        
+        // Smooth scroll helper
+        function smoothScrollTo(section) {
+            let targetId = section
+            if (section === 'home') targetId = 'home'
+            else if (section === 'dishes') targetId = 'dishes'
+            else if (section === 'about') targetId = 'about'
+            
+            const element = document.getElementById(targetId)
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' })
+            }
+        }
+        
+        // Close modal when clicking outside
+        document.getElementById('dishModal').addEventListener('click', function(e) {
+            if (e.target.id === 'dishModal') {
+                closeModal()
+            }
+        })
+        
+        // Keyboard escape support
+        document.addEventListener('keydown', function(e) {
+            if (e.key === "Escape") {
+                const modal = document.getElementById('dishModal')
+                if (!modal.classList.contains('hidden')) {
+                    closeModal()
+                }
+            }
+        })
+        
+        // Initialize everything
+        function initialize() {
+            // Render all dishes
+            renderDishes(dishes)
+            
+            // Tailwind ready
+            console.log('%c✅ Famous Dishes of the Philippines website ready!', 'color:#FCD116; font-family:monospace')
+        }
+        
+        // Start the website
+        window.onload = initialize
+    </script>
+</body>
+</html>
